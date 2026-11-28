@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEYOND — Jillur Rahman Limon</title>
+<meta name="description" content="BEYOND: the creative web developer portfolio of Jillur Rahman Limon, Sylhet, Bangladesh.">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2308090B%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2232%22%20rx%3D%2220%22%20ry%3D%229%22%20fill%3D%22none%22%20stroke%3D%22%23B7FF65%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%225%22%20fill%3D%22%23B7FF65%22/%3E%3C/svg%3E">
+<style>
+/* BEYOND — design system + layout. Colors live in :root; change them here. */
+:root{--bg:#08090B;--bg2:#101318;--lime:#B7FF65;--white:#fff;--mute:#969BA5;--glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--r:18px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:radial-gradient(1100px 560px at 85% -8%,rgba(183,255,101,.09),transparent 60%),var(--bg);color:var(--white);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+h1,h2,h3{margin:0 0 .5em;line-height:1.05;letter-spacing:-.03em}
+h1{font-size:clamp(2.2rem,7vw,5rem)}
+h2{font-size:clamp(1.8rem,4.6vw,3.1rem)}
+em{color:var(--lime);font-style:normal}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:var(--lime);color:#000;padding:8px 12px;z-index:9}
+.nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,5vw,56px);background:rgba(8,9,11,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:.32em;text-decoration:none}
+.nav nav a{margin-left:20px;color:var(--mute);text-decoration:none}
+.nav nav a:hover{color:var(--lime)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;min-height:calc(100svh - 62px);padding:32px clamp(16px,5vw,56px);max-width:1300px;margin:auto}
+.eyebrow{color:var(--lime);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin:0 0 16px}
+.lead{color:var(--mute);font-size:clamp(1rem,2vw,1.25rem);max-width:34em}
+#avatar{display:block;width:100%;height:auto;aspect-ratio:1/1;max-height:76vh}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid var(--lime);background:var(--lime);color:#08090B;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--white);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.wrap{max-width:1200px;margin:auto;padding:clamp(56px,9vw,120px) clamp(16px,5vw,56px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.bio{font-size:clamp(1.05rem,2vw,1.3rem)}
+.muted{color:var(--mute)}
+blockquote{margin:0 0 20px;padding-left:20px;border-left:2px solid var(--lime);font-size:clamp(1.2rem,2.4vw,1.7rem);line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0 0;list-style:none}
+.chips li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--lime);font-size:.9rem}
+.svc{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:3rem 1fr auto;gap:16px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.row h3{margin:0;font-size:1.2rem;letter-spacing:-.01em}
+.row p{margin:.2em 0 0;color:var(--mute)}
+.num{color:var(--lime);font-variant-numeric:tabular-nums}
+.mini{background:none;border:1px solid var(--line);color:var(--white);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.mini:hover{border-color:var(--lime);color:var(--lime)}
+.link{display:flex;justify-content:space-between;gap:12px;width:100%;padding:16px 18px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--white);text-decoration:none;font:inherit;text-align:left;cursor:pointer}
+.link:hover{border-color:var(--lime)}
+.link span{color:var(--mute);overflow-wrap:anywhere;text-align:right}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,3vw,28px);backdrop-filter:blur(10px)}
+label{display:block;margin-bottom:14px;color:var(--mute);font-size:.9rem}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--white);font:inherit;font-size:16px}
+select option{background:var(--bg2)}
+#status{min-height:1.6em;margin:14px 0 0;color:var(--lime)}
+footer{padding:32px clamp(16px,5vw,56px);color:var(--mute);border-top:1px solid var(--line);text-align:center;font-size:.9rem}
+.err{margin:0;padding:14px;background:#3a1010;color:#ffb4b4;text-align:center}
+@media (max-width:800px){
+  .hero,.two{grid-template-columns:1fr}
+  .hero{min-height:0}
+  .row{grid-template-columns:2.2rem 1fr}
+  .row .mini{grid-column:2;justify-self:start}
+  .nav nav a{margin-left:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="#top">BEYOND</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div>
+      <p class="eyebrow" data-f="title"></p>
+      <h1>I don’t just build websites.<br><em>I build experiences.</em></h1>
+      <p class="lead">Explore the possibilities. Experience the impossible. Let’s build something extraordinary.</p>
+      <div class="cta"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" id="waTop" href="#contact" target="_blank" rel="noopener noreferrer">WhatsApp me</a></div>
+    </div>
+    <canvas id="avatar" role="img" aria-label="Abstract 3D avatar of a digital architect, drawn live in code"></canvas>
+  </section>
+
+  <section id="about" class="wrap">
+    <h2>Meet the creator</h2>
+    <div class="two">
+      <div><p class="bio" data-f="bio"></p><p class="muted"><span data-f="name"></span> · <span data-f="location"></span></p></div>
+      <div><blockquote data-f="philosophy"></blockquote><p class="muted">Current focus: <span data-f="focus"></span></p><ul class="chips" id="skills"></ul></div>
+    </div>
+  </section>
+
+  <section id="services" class="wrap">
+    <h2>What I can build for you</h2>
+    <ol class="svc" id="svc"></ol>
+  </section>
+
+  <section id="contact" class="wrap">
+    <h2>Let’s turn your idea<br>into <em>something real.</em></h2>
+    <div class="two">
+      <div id="links" aria-label="Contact links"></div>
+      <form id="brief" class="glass" novalidate>
+        <label>Your name<input name="who" autocomplete="name" required></label>
+        <label>Project type<select name="type" id="type"></select></label>
+        <label>Budget (optional)<input name="budget"></label>
+        <label>Deadline (optional)<input name="deadline"></label>
+        <label>Tell me about your idea<textarea name="idea" rows="4" required></textarea></label>
+        <div class="cta">
+          <button class="btn" type="button" data-go="wa">Send on WhatsApp</button>
+          <button class="btn ghost" type="button" data-go="mail">Send by email</button>
+          <button class="btn ghost" type="button" data-go="copy">Copy brief</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>© <span id="yr"></span> BEYOND · A developer experience by <span data-f="name"></span></footer>
+<noscript><p class="err">This website needs JavaScript turned on.</p></noscript>
+<script>
+/* ==========================================================
+   BEYOND — OWNER CONFIG  (edit the text between the quotes in this block)
+
+   HOW TO EDIT
+   1. Open this single file in Notepad (or any text editor) and find this block.
+   2. Change ONLY the text between the "quotes".
+   3. Keep every quote ", comma , and bracket. Save the file.
+   4. Open the page to check, then upload the file again.
+   Leave a link as ""  (empty) to hide it from the website.
+   ========================================================== */
+window.OWNER = {
+  // ---- You ----
+  name: "Jillur Rahman Limon",
+  brand: "BEYOND",
+  title: "AI-Powered Creative Web Developer",
+  location: "Sylhet, Bangladesh",
+  focus: "Building modern websites and interactive digital experiences.",
+  philosophy: "Technology should not only work. It should create experiences people remember.",
+  bio: "I am passionate about technology, creativity, and building digital experiences. I use AI-assisted tools and modern web technologies to transform ideas into functional and visually engaging websites. I enjoy experimenting with new concepts, learning continuously, and finding creative ways to solve problems.",
+
+  // ---- Contact (real details) ----
+  email: "jrlc923@gmail.com",
+  whatsapp: "+8801609534374",            // country code + number
+  facebook: "https://www.facebook.com/jillurrlc923/",
+  instagram: "https://www.instagram.com/zenithguyy/",
+  github: "",                            // paste your real GitHub URL later
+  linkedin: "",                          // paste your real LinkedIn URL later
+
+  // ---- Skills (add or remove items, keep commas) ----
+  skills: ["HTML", "CSS", "JavaScript", "AI-assisted development"],
+
+  // ---- Services (each one: name + short text) ----
+  services: [
+    { name: "Business Website Design", text: "Clean, responsive websites that present your business clearly." },
+    { name: "Landing Page Creation", text: "Focused single pages built to turn visitors into enquiries." },
+    { name: "Personal Portfolio Development", text: "A personal site that shows who you are and what you do." },
+    { name: "E-commerce Website Concepts", text: "Storefront layouts and designs to plan your online shop." },
+    { name: "Website Redesign", text: "A fresher look and a better phone experience for an existing site." },
+    { name: "Responsive Website Creation", text: "Sites that work well on phones, tablets and desktops." },
+    { name: "AI-Assisted Website Development", text: "Building websites faster with modern AI-assisted tools." },
+    { name: "Creative Interactive Websites", text: "Experimental, animated experiences that people remember." }
+  ]
+};
+</script>
+<script>
+/* BEYOND — fills the page from the OWNER settings block above, wires contact actions, draws the 3D avatar.
+   No libraries, no network calls. Beginners: you never need to edit this file. */
+(() => {
+  "use strict";
+  const O = window.OWNER;
+  const $ = s => document.querySelector(s);
+  const h = (tag, props = {}, text = "") => Object.assign(document.createElement(tag), props, text ? { textContent: text } : {});
+  if (!O) { document.body.prepend(h("p", { className: "err" }, "The OWNER settings block has a mistake (a missing quote or comma). Please check it.")); return; }
+  const digits = s => String(s || "").replace(/\D/g, "");
+  const short = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  const status = $("#status");
+  const say = m => { status.textContent = m; };
+  const copy = async t => {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch { const a = h("textarea", { value: t }); a.style.cssText = "position:fixed;opacity:0"; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} a.remove(); return ok; }
+  };
+
+  /* ---------- Fill text from config ---------- */
+  document.querySelectorAll("[data-f]").forEach(e => { e.textContent = O[e.dataset.f] || ""; });
+  document.title = `${O.brand} — ${O.name} · ${O.title}`;
+  $("#yr").textContent = new Date().getFullYear();
+  (O.skills || []).forEach(s => $("#skills").append(h("li", {}, s)));
+
+  /* ---------- Services + project-type list ---------- */
+  const type = $("#type");
+  (O.services || []).concat([{ name: "Something else" }]).forEach(s => type.append(h("option", { value: s.name }, s.name)));
+  (O.services || []).forEach((s, i) => {
+    const box = h("div"); box.append(h("h3", {}, s.name), h("p", {}, s.text));
+    const btn = h("button", { type: "button", className: "mini" }, "Request this");
+    btn.addEventListener("click", () => { type.value = s.name; $("#contact").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("[name=who]").focus({ preventScroll: true }), 450); });
+    const li = h("li", { className: "row" }); li.append(h("span", { className: "num" }, String(i + 1).padStart(2, "0")), box, btn);
+    $("#svc").append(li);
+  });
+
+  /* ---------- Contact links (empty ones are hidden) ---------- */
+  const wa = digits(O.whatsapp);
+  [["WhatsApp", wa && `https://wa.me/${wa}`, O.whatsapp], ["Email", O.email && `mailto:${O.email}`, O.email],
+   ["Facebook", O.facebook, short(O.facebook || "")], ["Instagram", O.instagram, short(O.instagram || "")],
+   ["GitHub", O.github, short(O.github || "")], ["LinkedIn", O.linkedin, short(O.linkedin || "")]]
+    .filter(l => l[1]).forEach(([name, href, show]) => {
+      const a = h("a", { className: "link", href });
+      if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      a.append(h("b", {}, name), h("span", {}, show));
+      $("#links").append(a);
+    });
+  if (O.email) {
+    const b = h("button", { type: "button", className: "link" });
+    b.append(h("b", {}, "Copy email"), h("span", {}, "Copy the address"));
+    b.addEventListener("click", async () => say((await copy(O.email)) ? "Email address copied." : "Could not copy. The address is " + O.email));
+    $("#links").append(b);
+  }
+  if (wa) $("#waTop").href = `https://wa.me/${wa}`; else $("#waTop").hidden = true;
+
+  /* ---------- Project brief: opens WhatsApp / email, or copies. Nothing is sent automatically. ---------- */
+  const form = $("#brief");
+  form.addEventListener("click", async e => {
+    const b = e.target.closest("[data-go]"); if (!b) return;
+    const f = new FormData(form);
+    if (!String(f.get("who")).trim() || !String(f.get("idea")).trim()) { say("Please add your name and a few words about your idea first."); return; }
+    const text = `New project inquiry (${O.brand})\n\nName: ${f.get("who").trim()}\nProject type: ${f.get("type")}\nBudget: ${f.get("budget").trim() || "Not specified"}\nDeadline: ${f.get("deadline").trim() || "Not specified"}\n\nIdea:\n${f.get("idea").trim()}`;
+    const go = b.dataset.go;
+    if (go === "wa") { if (!wa) { say("WhatsApp is not set up yet."); return; } window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, "_blank", "noopener"); say("WhatsApp opened with your brief. It is only sent when you press Send there."); }
+    else if (go === "mail") { if (!O.email) { say("Email is not set up yet."); return; } location.href = `mailto:${O.email}?subject=${encodeURIComponent("Project inquiry from " + f.get("who").trim())}&body=${encodeURIComponent(text)}`; say("Your email app should open with the brief. It is only sent when you press Send there."); }
+    else say((await copy(text)) ? "Brief copied. Paste it anywhere." : "Could not copy automatically. Select the text in the form instead.");
+  });
+
+  /* ---------- Procedural 3D avatar: a wireframe "digital architect" bust, drawn live ---------- */
+  const cv = $("#avatar"), g = cv.getContext("2d");
+  if (!g) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lite = innerWidth < 700 || (navigator.hardwareConcurrency || 4) < 4;
+  const TAU = Math.PI * 2, LIME = "183,255,101", WHITE = "255,255,255";
+  const ring = (r, y, rx = 1, rz = 1, n = lite ? 28 : 44) => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * TAU; return [Math.cos(a) * r * rx, y, Math.sin(a) * r * rz]; });
+  const tilt = (pts, a) => pts.map(([x, y, z]) => [x, y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)]);
+  const lines = [], add = (p, w, c, a) => lines.push({ p, w, c, a });
+  for (let i = 1; i < 10; i++) { const a = i / 10 * Math.PI; add(ring(Math.sin(a), Math.cos(a) * 1.2, .88, 1), 1, WHITE, .3); }          // head latitudes
+  for (let j = 0; j < 12; j++) { const b = j / 12 * TAU; add(Array.from({ length: 21 }, (_, i) => { const a = i / 20 * Math.PI; return [Math.sin(a) * Math.cos(b) * .88, Math.cos(a) * 1.2, Math.sin(a) * Math.sin(b)]; }), 1, WHITE, .22); } // meridians
+  for (let k = 0; k < 3; k++) add(ring(.42, -1.3 - k * .17), 1, WHITE, .25);                                                        // neck
+  for (let k = 0; k < 5; k++) add(ring(1.7 - k * .25, -1.75 - k * .2, 1.2, .62), 1, LIME, .5 - k * .06);                           // shoulders
+  add(ring(1.05, .15, .92, 1.05), 3, LIME, 1);                                                                                      // visor band
+  add(tilt(ring(2, 0), .5), 1.5, LIME, .8); add(tilt(ring(2.5, 0), -.7), 1, LIME, .45);                                            // orbit rings
+  const dust = Array.from({ length: lite ? 40 : 90 }, () => { const r = 2.8 + Math.random() * 2.2, a = Math.random() * TAU, b = Math.acos(2 * Math.random() - 1); return [r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a)]; });
+  const orbits = [[2, .5, .8, 0], [2.5, -.7, -.55, 2]];
+  let W = 0, H = 0, dpr = 1, U = 1, mx = 0, my = 0, tx = 0, ty = 0, t = still ? .6 : 0, last = 0, raf = 0, seen = true;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); U = Math.min(W, H) / 5.4; };
+  const frame = ts => {
+    raf = 0;
+    const dt = Math.min((ts - (last || ts)) / 1000, .05); last = ts;
+    if (!still) { t += dt; mx += (tx - mx) * .08; my += (ty - my) * .08; }
+    const yaw = t * .3 + mx * .9, pit = .1 - my * .3, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit);
+    const P = ([x, y, z]) => { const X = x * cy + z * sy, Z0 = -x * sy + z * cy, yy = y + .6, Y = yy * cp - Z0 * sp, Z = yy * sp + Z0 * cp, s = 9 / (9 + Z); return [W / 2 + X * s * U, H / 2 - Y * s * U, Z, s]; };
+    g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = "round";
+    for (const l of lines) {
+      const f = new Path2D(), b = new Path2D(); let q0 = null;
+      for (const p of l.p) { const q = P(p); if (q0) { const d = (q[2] + q0[2]) / 2 > 0 ? b : f; d.moveTo(q0[0], q0[1]); d.lineTo(q[0], q[1]); } q0 = q; }
+      g.lineWidth = l.w; g.shadowBlur = 0;
+      g.strokeStyle = `rgba(${l.c},${l.a * .12})`; g.stroke(b);
+      if (!lite && l.w > 2) { g.shadowBlur = 14; g.shadowColor = `rgb(${LIME})`; }
+      g.strokeStyle = `rgba(${l.c},${l.a})`; g.stroke(f); g.shadowBlur = 0;
+    }
+    for (const [r, tl, spd, off] of orbits) for (let i = 0; i < 4; i++) {
+      const a = t * spd + i * TAU / 4 + off, q = P(tilt([[Math.cos(a) * r, 0, Math.sin(a) * r]], tl)[0]);
+      g.fillStyle = `rgba(${LIME},${q[2] > 0 ? .35 : 1})`; g.beginPath(); g.arc(q[0], q[1], 3.4 * q[3], 0, TAU); g.fill();
+    }
+    g.fillStyle = `rgba(${LIME},.55)`;
+    for (const d of dust) { const q = P(d); g.fillRect(q[0], q[1], 1.6 * q[3], 1.6 * q[3]); }
+    if (!still && seen && !document.hidden) raf = requestAnimationFrame(frame);
+  };
+  const kick = () => { last = 0; if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+  new ResizeObserver(() => { size(); kick(); }).observe(cv);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) kick(); }).observe(cv);
+  size(); kick();
+})();
+</script>
+</body>
+</html>
